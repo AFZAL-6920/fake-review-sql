@@ -17,6 +17,10 @@ and every query in `queries.sql` has been executed against the database that
 | `build_pdf.py` | Renders the captured output into `Fake_Review_SQL_Analysis.pdf` |
 | `Fake_Review_SQL_Analysis.pdf` | Every query with its result, in one document |
 
+The CSV is the input. `fake_reviews.db` and the PDF are build outputs: the loader
+recreates the database from the CSV, and `build_pdf.py` recreates the PDF from
+captured results, so neither has to be committed for the project to run.
+
 ## The dataset
 
 Source: [AFZAL-6920/fake-review-detection](https://github.com/AFZAL-6920/fake-review-detection),
@@ -114,6 +118,9 @@ Requires Python 3.8+ and SQLite 3.35+ (window functions and recursive CTEs).
 No third-party packages.
 
 ```bash
+# fetch the dataset (the same file that ships alongside this project)
+curl -LO https://raw.githubusercontent.com/AFZAL-6920/fake-review-detection/main/enhanced_fake_review_dataset.csv
+
 # rebuild the database from the CSV (drops and recreates both tables)
 python3 load_database.py
 
